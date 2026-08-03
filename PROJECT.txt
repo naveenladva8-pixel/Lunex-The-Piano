@@ -1,0 +1,173 @@
+================================================================
+  LUNEX — A Private World for Two
+================================================================
+
+Lunex is a full-stack private couples application built for
+two people to share a secure, intimate digital space. It
+combines real-time communication, shared memories, and
+unique features like a piano-based lock screen into one
+premium mobile-first experience.
+
+----------------------------------------------------------------
+  WHAT IT DOES
+----------------------------------------------------------------
+
+Instead of scattered messages across different apps, Lunex
+gives couples one unified place for everything — chat,
+memories, letters, notes, voice messages, shared calendar,
+wishlist, and more. The app is private by design: only you
+and your partner can see anything inside it.
+
+The app unlocks using a melody played on a piano keyboard —
+your personal musical password — instead of a PIN or
+fingerprint. This makes it unique and intimate.
+
+----------------------------------------------------------------
+  TECH STACK
+----------------------------------------------------------------
+
+Frontend:
+  - React 19 + TypeScript
+  - Ionic React + Capacitor (cross-platform: web, iOS, Android)
+  - TailwindCSS (custom design tokens)
+  - Framer Motion (animations)
+  - Zustand (state management)
+  - Socket.IO client (real-time)
+
+Backend:
+  - Node.js + Express + TypeScript
+  - Prisma ORM
+  - Microsoft SQL Server (via SSMS)
+  - Socket.IO (real-time events)
+  - WebRTC (voice & video calls)
+  - Supabase Storage (media files)
+  - Firebase Admin SDK (push notifications)
+  - JWT authentication (access + refresh tokens)
+  - Nodemailer (email verification)
+
+----------------------------------------------------------------
+  DESIGN
+----------------------------------------------------------------
+
+The UI follows a premium dark design language inspired by
+Apple VisionOS, Linear.app, and Arc Browser:
+
+  - Deep layered dark backgrounds (#090909 to #202328)
+  - Metallic silver as the primary accent
+  - Glassmorphism cards with backdrop blur
+  - Inter / SF Pro typography
+  - Smooth Framer Motion animations throughout
+
+----------------------------------------------------------------
+  FEATURES
+----------------------------------------------------------------
+
+  Authentication
+    - Email + password registration
+    - Email verification
+    - Piano melody lock screen (musical password)
+    - JWT access tokens (15 min) + rotating refresh tokens
+    - Session management (view & revoke devices)
+
+  Pairing System
+    - Generate a pair code to connect with one partner
+    - Days-together counter
+    - Relationship name customization
+
+  Chat Room
+    - Real-time messaging via Socket.IO
+    - Image, video, audio, document sharing
+    - Voice messages (recorded in-app)
+    - Message reactions, replies, pinning
+    - Typing indicators, read receipts
+    - Supabase Storage for all media
+
+  Voice & Video Calls
+    - WebRTC peer-to-peer calling
+    - Voice and video call support
+    - Incoming call overlay with accept/decline
+
+  Shared Rooms
+    - Memories     : Photo and video gallery
+    - Letters      : Scheduled love letters with wax seal
+    - Notes        : Real-time collaborative notepad
+    - Fridge       : Drag-and-drop digital sticky notes
+    - Voice Notes  : Record and playback voice messages
+    - Calendar     : Shared events and anniversaries
+    - Wishlist     : Gift ideas with priority and hidden mode
+    - Files        : Shared file storage
+
+  Settings
+    - Profile editing with avatar upload
+    - Chat wallpaper picker
+    - Piano theme selector (8 themes)
+    - Notification preferences
+    - Privacy controls
+    - Storage usage breakdown
+    - Pair settings and partner info
+
+----------------------------------------------------------------
+  PROJECT STRUCTURE
+----------------------------------------------------------------
+
+  chatapp/
+  ├── backend/              Node.js + Express API
+  │   ├── prisma/           Database schema (SQL Server)
+  │   ├── src/
+  │   │   ├── routes/       API route handlers
+  │   │   ├── middleware/   Auth, upload, validation
+  │   │   ├── services/     Supabase, Firebase, email
+  │   │   ├── jobs/         Letter delivery cron job
+  │   │   └── server.ts     Entry point
+  │   └── .env              Environment variables
+  │
+  └── frontend/             React + Ionic app
+      ├── src/
+      │   ├── pages/        All screens / pages
+      │   ├── components/   Reusable UI components
+      │   ├── store/        Zustand state (auth, pair, chat, ui)
+      │   ├── services/     API client, Socket.IO
+      │   ├── hooks/        Custom React hooks
+      │   ├── design/       Design tokens (colors, spacing, etc.)
+      │   └── types/        TypeScript interfaces
+      └── public/
+
+----------------------------------------------------------------
+  RUNNING THE PROJECT
+----------------------------------------------------------------
+
+  Prerequisites:
+    - Node.js 18+
+    - SQL Server (SSMS) with a database named "lunex"
+    - Supabase account (free tier works)
+    - Gmail account with App Password enabled
+
+  Backend:
+    cd backend
+    npm install
+    npx prisma generate
+    npx prisma db push
+    npm run dev
+    → runs on http://localhost:5000
+
+  Frontend:
+    cd frontend
+    npm install --legacy-peer-deps
+    npm start
+    → runs on http://localhost:3000
+
+  Environment:
+    Copy the values in backend/.env and fill in your own
+    DATABASE_URL, JWT secrets, SMTP credentials,
+    Supabase URL + service key, and melody encryption key.
+
+----------------------------------------------------------------
+  BUILT WITH
+----------------------------------------------------------------
+
+  Designed and developed as a full-stack production-quality
+  couples application with real-time features, end-to-end
+  encrypted melody passwords, WebRTC calling, and a premium
+  VisionOS-inspired dark UI.
+
+================================================================
